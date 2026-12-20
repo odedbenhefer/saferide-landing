@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SafeRide – דף נחיתה</title>
+<meta name="claude:search" content="דף נחיתה בעברית (RTL) לאפליקציית SafeRide, הסעות שיתופיות של הורים לחוגי ילדים. כותרת סגולה עמוקה עם גיליון לבן מעוגל, הדמות רידי, כרטיס הסעה לדוגמה, שלבי שימוש, יתרונות ותפקידים, וכפתור כניסה לדמו. נתוני דמה בלבד. נקרא גם דף קידום או Landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* Tokens: design_system_v1020 (light). Layout idea: purple header band, white sheet rising over it, Ridi button on the sheet edge. */
+:root {
+  --ground:#F2F4FA; --sheet:#F7F8FC; --card:#FFFFFF; --line:#E3E7F2;
+  --ink:#1E2340; --ink-muted:#5B6280;
+  --action:#3D5BD9; --action-hover:#2A44B0; --on-action:#FFFFFF; --action-line:#C9D2F2; --action-text:#2E47B8;
+  --brand-header:#3A3368; --on-header:#F4F2FF; --on-header-muted:#DDD9F5; --brand-safe:#A6E8EE; --brand-ride:#8FAEFF;
+  --tint-sky:#B9C7FF; --tint-aqua:#A6E8EE; --tint-blush:#FFD3DE; --tint-lilac:#DCD6FF; --tint-peach:#FFD0B5;
+  --row-out:#F3F5FF; --row-back:#FFF5EE; --out-bg:#DCE3FF; --out-fg:#2E47B8; --back-bg:#FFE3D2; --back-fg:#9A4310;
+  --ok-bg:#D7F5E3; --ok-fg:#17663A; --wait-bg:#FFF1C7; --wait-fg:#7A5300; --note-bg:#FFF6DA; --verified-bg:#E6F7EE;
+  --accent-text:#C92F58; --no-fg:#A3203F; --ridi:#FF7A9A;
+  --shadow-card:0 4px 16px rgba(30,35,64,.06); --shadow-fab:0 8px 22px rgba(30,35,64,.2);
+  --display:"Rubik","Heebo",system-ui,sans-serif; --sans:"Heebo","Rubik",system-ui,sans-serif;
+  --r-sm:12px; --r-md:16px; --r-btn:18px; --r-card:24px; --r-sheet:34px;
+  color-scheme: light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ground);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:24px;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--display);text-wrap:balance}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--action);outline-offset:2px}
+.header :focus-visible{outline-color:var(--brand-safe)}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
+.logo{font-family:var(--display);font-weight:800;direction:ltr;unicode-bidi:isolate;display:inline-flex;font-size:24px;letter-spacing:.2px}
+.logo .s{color:var(--brand-safe)} .logo .r{color:var(--brand-ride)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:var(--r-btn);font-family:var(--display);font-weight:700;font-size:16px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .15s,transform .15s}
+.btn-primary{background:var(--action);color:var(--on-action)}
+.btn-primary:hover{background:var(--action-hover)}
+.btn-light{background:var(--card);color:var(--action-text)}
+.btn-light:hover{background:var(--tint-lilac)}
+.btn-ghost{background:transparent;color:var(--on-header);border-color:rgba(244,242,255,.45)}
+.btn-ghost:hover{background:rgba(244,242,255,.12)}
+.btn-sm{min-height:44px;padding:0 18px;font-size:15px}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* Top bar */
+.header{background:var(--brand-header);color:var(--on-header);position:relative}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:16px;padding-bottom:16px}
+
+/* Hero */
+.hero{padding:20px 20px 96px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(244,242,255,.12);color:var(--on-header);border-radius:999px;padding:6px 14px;font-size:13px;line-height:18px;font-weight:500}
+.eyebrow svg{width:16px;height:16px;color:var(--brand-safe)}
+.hero h1{font-size:44px;line-height:52px;font-weight:800;margin:16px 0 16px}
+.hero h1 em{font-style:normal;color:var(--brand-safe)}
+.hero p.lead{font-size:18px;line-height:28px;color:var(--on-header-muted);max-width:30em}
+.hero .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero .note{margin-top:16px;font-size:13px;line-height:18px;color:var(--on-header-muted)}
+
+/* Phone mock (built from design-system components) */
+.phone-col{display:flex;justify-content:center}
+.phone{width:310px;color:var(--ink);background:var(--ground);border-radius:40px;padding:10px;box-shadow:0 24px 60px rgba(14,10,40,.45);position:relative}
+.phone-in{background:var(--sheet);border-radius:32px;overflow:hidden}
+.p-head{background:var(--brand-header);padding:16px 18px 44px;color:var(--on-header)}
+.p-head small{display:block;font-size:12px;line-height:16px;color:var(--on-header-muted)}
+.p-head b{font-family:var(--display);font-size:22px;line-height:28px;font-weight:800}
+.p-sheet{background:var(--sheet);border-radius:26px 26px 0 0;margin-top:-26px;padding:20px 14px 16px;position:relative}
+.p-ridi{position:absolute;top:-24px;left:14px;width:48px;height:48px;border-radius:50%;background:var(--tint-aqua);border:3px solid var(--card);box-shadow:var(--shadow-fab);display:grid;place-items:center}
+.p-ridi svg{width:30px;height:30px}
+.p-title{font-family:var(--display);font-weight:800;font-size:17px;line-height:22px;margin-bottom:10px}
+.pcard{background:var(--card);border-radius:20px;box-shadow:var(--shadow-card);padding:14px}
+.pc-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.pc-ico{width:38px;height:38px;border-radius:14px;background:var(--tint-sky);display:grid;place-items:center;color:var(--action-text);flex:none}
+.pc-ico svg{width:22px;height:22px}
+.pc-top h4{font-size:17px;line-height:22px;font-weight:700}
+.pc-top span{font-size:13px;line-height:18px;color:var(--ink-muted);display:block}
+.pc-row{border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:10px;margin-top:8px}
+.pc-row.out{background:var(--row-out)} .pc-row.back{background:var(--row-back)}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:13px;color:var(--ink);flex:none}
+.pc-row.out .av{background:var(--tint-sky)} .pc-row.back .av{background:var(--tint-peach)}
+.pc-txt{flex:1;min-width:0}
+.pc-txt b{font-size:15px;line-height:20px;font-weight:700;display:block}
+.pc-txt span{font-size:13px;line-height:18px;color:var(--ink-muted)}
+.chip{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:3px 10px;font-size:12px;line-height:16px;font-weight:600;white-space:nowrap}
+.chip svg{width:13px;height:13px;flex:none}
+.chip.out{background:var(--out-bg);color:var(--out-fg)} .chip.back{background:var(--back-bg);color:var(--back-fg)}
+.chip.ok{background:var(--ok-bg);color:var(--ok-fg)} .chip.wait{background:var(--wait-bg);color:var(--wait-fg)}
+.chip.verified{background:var(--verified-bg);color:var(--ok-fg)}
+.pc-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.p-btn{margin-top:12px;background:var(--action);color:var(--on-action);border-radius:14px;min-height:40px;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:700;font-size:13px}
+.p-demo{text-align:center;font-size:12px;line-height:16px;color:var(--ink-muted);padding:10px 0 2px}
+
+.say{position:absolute;top:-74px;left:14px;background:var(--card);color:var(--ink);border-radius:14px;padding:6px 10px;font-size:12px;line-height:16px;box-shadow:var(--shadow-card);width:150px}
+.say b{display:block}
+.say:after{content:"";position:absolute;bottom:-5px;left:20px;width:10px;height:10px;background:var(--card);transform:rotate(45deg)}
+
+/* Sheet rising over the header */
+.sheet{background:var(--sheet);border-radius:var(--r-sheet) var(--r-sheet) 0 0;margin-top:-40px;position:relative;padding:32px 0 8px}
+.ridi-inline{display:flex;justify-content:center;margin-bottom:48px}
+#how{padding-top:8px}
+#how .sec-head h2{margin-top:28px}
+.ridi-wrap{position:relative;display:flex;flex-direction:column;align-items:center}
+.ridi-say{position:absolute;left:calc(100% + 18px);top:8px;width:280px;background:var(--card);color:var(--ink);border:3px solid var(--tint-aqua);border-radius:20px;padding:14px 20px;font-size:19px;line-height:27px;font-weight:700;box-shadow:var(--shadow-card)}
+.ridi-say b{display:block;font-family:var(--display);font-weight:700}
+.ridi-say:after{content:"";position:absolute;left:-10px;top:34px;width:14px;height:14px;background:var(--card);border-left:3px solid var(--tint-aqua);border-bottom:3px solid var(--tint-aqua);transform:rotate(45deg)}
+@media (max-width:700px){
+  .ridi-say{position:relative;left:auto;top:auto;width:100%;max-width:300px;font-size:18px;line-height:26px;padding:12px 16px;text-align:center;margin-bottom:14px}
+  .ridi-say:after{top:auto;left:50%;bottom:-10px;margin-left:-7px;border:0;border-right:3px solid var(--tint-aqua);border-bottom:3px solid var(--tint-aqua)}
+}
+
+.ridi-inline .ridi-btn{width:168px;height:168px;border-width:8px}
+.ridi-inline .ridi-btn svg{width:112px;height:112px}
+.ridi-btn{width:84px;height:84px;border-radius:50%;background:var(--tint-aqua);border:5px solid var(--card);box-shadow:var(--shadow-fab);display:grid;place-items:center}
+.ridi-btn svg{width:56px;height:56px}
+@media (prefers-reduced-motion:no-preference){.ridi-btn{animation:wob 4s ease-in-out infinite}}
+@keyframes wob{0%,40%,100%{transform:rotate(0)}10%{transform:rotate(-7deg)}20%{transform:rotate(6deg)}30%{transform:rotate(-3deg)}}
+
+/* Sections */
+section{padding:56px 0}
+.sec-head{max-width:640px;margin-bottom:32px}
+.kicker{font-family:var(--display);font-weight:800;font-size:40px;line-height:48px;color:var(--action-text);margin-bottom:12px}
+#problem .kicker{color:var(--no-fg)}
+.logo-chip{display:inline-block;background:var(--brand-header);border-radius:16px;padding:0 16px 4px;line-height:1.25;unicode-bidi:isolate;vertical-align:baseline}
+.logo-chip .s{color:var(--brand-safe)} .logo-chip .r{color:var(--brand-ride)}
+.sec-head h2{font-size:30px;line-height:38px;font-weight:800}
+.sec-head p{margin-top:10px;color:var(--ink-muted);font-size:17px;line-height:26px}
+.center{text-align:center;margin-inline:auto}
+
+.pain{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pain .c{background:var(--card);border-radius:var(--r-card);box-shadow:var(--shadow-card);padding:24px}
+.pain .c .q{font-family:var(--display);font-weight:700;font-size:19px;line-height:24px;margin-bottom:6px}
+.pain .c p{color:var(--ink-muted);font-size:15px;line-height:22px}
+.pain-quote{margin-top:0;background:var(--note-bg);border-radius:var(--r-md);padding:16px 20px;display:flex;gap:12px;align-items:flex-start}
+.pain-quote svg{width:22px;height:22px;color:var(--wait-fg);flex:none;margin-top:1px}
+.pain-quote p{font-size:16px;line-height:24px}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.step{background:var(--card);border-radius:var(--r-card);box-shadow:var(--shadow-card);padding:24px;position:relative}
+.step .n{width:40px;height:40px;border-radius:50%;background:var(--tint-lilac);color:var(--brand-header);font-family:var(--display);font-weight:800;font-size:18px;display:grid;place-items:center;margin-bottom:14px}
+.step h3{font-size:19px;line-height:24px;font-weight:700;margin-bottom:6px}
+.step p{color:var(--ink-muted);font-size:15px;line-height:22px}
+
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feat{background:var(--card);border-radius:var(--r-card);box-shadow:var(--shadow-card);padding:24px}
+.feat .i{width:48px;height:48px;border-radius:var(--r-md);display:grid;place-items:center;margin-bottom:14px}
+.feat .i svg{width:26px;height:26px}
+.feat h3{font-size:19px;line-height:24px;font-weight:700;margin-bottom:6px}
+.feat p{color:var(--ink-muted);font-size:15px;line-height:22px}
+.i.sky{background:var(--tint-sky);color:var(--brand-header)} .i.aqua{background:var(--tint-aqua);color:var(--brand-header)}
+.i.blush{background:var(--tint-blush);color:var(--brand-header)} .i.lilac{background:var(--tint-lilac);color:var(--brand-header)}
+.i.peach{background:var(--tint-peach);color:var(--brand-header)} .i.ok{background:var(--ok-bg);color:var(--ok-fg)}
+
+/* Trust band */
+.trust{background:var(--brand-header);color:var(--on-header);border-radius:var(--r-sheet);padding:40px;display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
+.trust h2{font-size:30px;line-height:38px;font-weight:800;margin-bottom:12px}
+.trust p{color:var(--on-header-muted);font-size:17px;line-height:26px}
+.trust .fine{margin-top:14px;font-size:13px;line-height:18px;color:var(--on-header-muted)}
+.vcard{background:var(--card);color:var(--ink);border-radius:var(--r-card);padding:20px}
+.vcard .who{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.vcard .av{width:44px;height:44px;background:var(--tint-sky);font-size:16px}
+.vcard .who b{font-size:16px;line-height:22px;display:block}
+.vcard .who span{font-size:13px;line-height:18px;color:var(--ink-muted)}
+.vlist{list-style:none;display:grid;gap:8px}
+.vlist li{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--sheet);border-radius:12px;padding:10px 12px;font-size:15px;line-height:20px}
+.vcard .demo{margin-top:12px;font-size:12px;line-height:16px;color:var(--ink-muted)}
+
+/* Roles */
+.roles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.role{background:var(--card);border-radius:var(--r-card);box-shadow:var(--shadow-card);padding:22px}
+.role .av{width:48px;height:48px;font-size:18px;margin-bottom:12px}
+.role h3{font-size:19px;line-height:24px;font-weight:700;margin-bottom:6px}
+.role p{color:var(--ink-muted);font-size:15px;line-height:22px}
+
+/* Ridi chat */
+.ridi-sec{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.chat{background:var(--card);border-radius:var(--r-card);box-shadow:var(--shadow-card);overflow:hidden;max-width:460px;width:100%;margin-inline:auto}
+.chat-h{background:var(--brand-header);color:var(--on-header);padding:14px 18px;display:flex;align-items:center;gap:12px}
+.chat-h .ridi-mini{width:40px;height:40px;border-radius:50%;background:var(--tint-aqua);display:grid;place-items:center}
+.chat-h .ridi-mini svg{width:26px;height:26px}
+.chat-h b{font-family:var(--display);font-size:17px;line-height:22px;display:block}
+.chat-h span{font-size:12px;line-height:16px;color:var(--on-header-muted)}
+.chat-b{padding:18px;display:grid;gap:12px;background:var(--sheet)}
+.msg{max-width:88%;padding:10px 14px;border-radius:18px;font-size:15px;line-height:22px}
+.msg.me{background:var(--out-bg);color:var(--ink);border-end-end-radius:6px;justify-self:start}
+.msg.bot{background:var(--card);box-shadow:var(--shadow-card);border-end-start-radius:6px;justify-self:end;max-width:94%}
+.msg .spark{display:flex;align-items:center;gap:6px;color:var(--accent-text);font-weight:600;font-size:13px;line-height:18px;margin-bottom:4px}
+.msg .spark svg{width:15px;height:15px}
+.msg ul{list-style:none;margin:6px 0 10px;display:grid;gap:2px;font-size:14px;line-height:21px}
+.msg ul b{font-weight:700}
+.acts{display:flex;gap:8px}
+.acts span{flex:1;text-align:center;border-radius:14px;min-height:40px;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:14px}
+.acts .a1{background:var(--action);color:var(--on-action)}
+.acts .a2{background:var(--card);border:2px solid var(--action-line);color:var(--action-text)}
+.chat-f{padding:10px 18px 14px;font-size:12px;line-height:16px;color:var(--ink-muted);background:var(--sheet);text-align:center}
+.checks{list-style:none;display:grid;gap:12px;margin-top:20px}
+.checks li{display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:24px}
+.checks svg{width:22px;height:22px;color:var(--ok-fg);flex:none;margin-top:1px}
+
+/* Final CTA */
+.final{background:var(--card);border-radius:var(--r-sheet);box-shadow:var(--shadow-card);padding:48px 24px;text-align:center}
+.final .ridi-big{width:96px;height:96px;margin:0 auto 12px;border-radius:50%;background:var(--tint-aqua);display:grid;place-items:center}
+.final .ridi-big svg{width:64px;height:64px}
+.final h2{font-size:30px;line-height:38px;font-weight:800}
+.final p{max-width:34em;margin:10px auto 24px;color:var(--ink-muted);font-size:17px;line-height:26px}
+.final .fine{margin:16px auto 0;font-size:13px;line-height:18px}
+
+footer{background:var(--brand-header);color:var(--on-header-muted);font-size:13px;line-height:18px;padding:28px 0 36px}
+footer .row{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+footer .logo{font-size:20px}
+footer .logo-wrap{display:flex;align-items:center;gap:12px}
+
+/* Responsive */
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:56px}
+  .hero h1{font-size:36px;line-height:44px}
+  .phone-col{padding-top:30px}
+  .pain,.steps,.feats{grid-template-columns:1fr}
+  .roles{grid-template-columns:1fr 1fr}
+  .trust,.ridi-sec{grid-template-columns:1fr}
+  .trust{padding:28px 20px}
+}
+@media (max-width:480px){
+  .kicker{font-size:32px;line-height:40px}
+  .hero{padding-bottom:88px}
+  .hero h1{font-size:32px;line-height:40px}
+  .hero p.lead{font-size:17px;line-height:26px}
+  .hero .cta-row .btn{width:100%}
+  .roles{grid-template-columns:1fr}
+  .sec-head h2,.trust h2,.final h2{font-size:26px;line-height:34px}
+  .topbar .btn-sm{padding:0 14px}
+  .phone{width:100%;max-width:310px}
+}
+</style>
+</head>
+<body>
+
+<!-- Inline SVG symbols -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="ridi" viewBox="4 9 56 56">
+      <path d="M10 40c0-12 9-24 22-24s22 12 22 24v6a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4z" fill="#FF7A9A"/>
+      <circle cx="32" cy="34" r="10" fill="#fff"/><circle cx="33" cy="35" r="5.5" fill="#1E2340"/><circle cx="35" cy="33" r="1.8" fill="#fff"/>
+      <circle cx="19" cy="50" r="5" fill="#1E2340"/><circle cx="45" cy="50" r="5" fill="#1E2340"/>
+      <circle cx="19" cy="50" r="2" fill="#E3E7F2"/><circle cx="45" cy="50" r="2" fill="#E3E7F2"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.8v5.4c0 4.4-3 7.8-7 9.8-4-2-7-5.4-7-9.8V5.8z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M8.7 12l2.4 2.4 4.2-4.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow-l" viewBox="0 0 24 24"><path d="M19 12H5m5-5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14m-5-5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-roundtrip" viewBox="0 0 24 24"><path d="M20 8H5m4-4L5 8l4 4M4 16h15m-4-4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z M18.5 16l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" fill="currentColor"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+    <symbol id="i-home-ok" viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M8.8 14l2.4 2.4 4-4.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 16H10l-4.5 3.5V16H5A1.5 1.5 0 0 1 3.5 14.5v-8A1.5 1.5 0 0 1 5 5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 8l3.5 2.5-1.3 4h-4.4l-1.3-4zM12 3.5V8m3.5 2.5l4-1.3M14.2 14.5l2.4 3.4M9.8 14.5l-2.4 3.4M8.5 10.5l-4-1.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4l9 15.5H3z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 10v4.2M12 16.6v.1" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 16V11l1.7-4.2A1.5 1.5 0 0 1 8.1 6h7.8a1.5 1.5 0 0 1 1.4.8L19 11v5a1 1 0 0 1-1 1h-1.5a1 1 0 0 1-1-1v-1h-9v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><circle cx="8" cy="12.5" r="1" fill="currentColor"/><circle cx="16" cy="12.5" r="1" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<header class="header">
+  <div class="wrap topbar">
+    <span class="logo" dir="ltr" aria-label="SafeRide"><span class="s">Safe</span><span class="r">Ride</span></span>
+    <a class="btn btn-light btn-sm" href="https://odedbenhefer.github.io/saferide-app/" target="_blank" rel="noopener">כניסה לדמו</a>
+  </div>
+
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow"><svg aria-hidden="true"><use href="#i-shield"/></svg>הסעות לחוגים, בתוך קהילת החוג</span>
+        <h1>הסעה שיתופית לחוג, עם הורים <em>שאתם מכירים</em></h1>
+        <p class="lead">SafeRide מרכזת את ההסעות של הורי החוג במקום אחד: מי מסיע, כמה מקומות פנויים, מי ביקש ומי כבר אושר. תמיד יחד ותמיד בטוח.</p>
+        <div class="cta-row">
+          <a class="btn btn-light" href="https://odedbenhefer.github.io/saferide-app/" target="_blank" rel="noopener">להורדה והתנסות<svg aria-hidden="true"><use href="#i-arrow-l"/></svg></a>
+          <a class="btn btn-ghost" href="#how">איך זה עובד</a>
+        </div>
+        <p class="note">גרסת הדגמה עם נתוני דמה בלבד. בלי הרשמה ובלי פרטים אמיתיים.</p>
+      </div>
+
+      <div class="phone-col">
+        <div class="phone" role="img" aria-label="תצוגה לדוגמה של כרטיס חוג באפליקציה, עם הסעת הלוך והסעת חזור">
+          <div class="phone-in" aria-hidden="true">
+            <div class="p-head"><small>הורה מבקש</small><b>שלום, מיכל</b></div>
+            <div class="p-sheet">
+              <div class="p-ridi"><svg><use href="#ridi"/></svg></div>
+              <div class="say"><b>אני רידי,</b>סוכן ה-AI החכם שלך</div>
+              <div class="p-title">החוגים של נועם</div>
+              <div class="pcard">
+                <div class="pc-top">
+                  <div class="pc-ico"><svg><use href="#i-ball"/></svg></div>
+                  <div><h4>חוג כדורגל</h4><span>יום שני · 9.11</span></div>
+                </div>
+                <div class="pc-row out">
+                  <div class="av">שב</div>
+                  <div class="pc-txt"><b>שרון ברק</b><span>16:30 · מקום פנוי אחד</span>
+                    <div class="pc-chips"><span class="chip out"><svg><use href="#i-arrow-l"/></svg>הלוך</span><span class="chip verified"><svg><use href="#i-shield"/></svg>מאומת על ידי החוג</span></div>
+                  </div>
+                </div>
+                <div class="pc-row back">
+                  <div class="av">דל</div>
+                  <div class="pc-txt"><b>דנה לוי</b><span>18:30 · 2 מתוך 4 תפוסים</span>
+                    <div class="pc-chips"><span class="chip back"><svg><use href="#i-arrow-r"/></svg>חזור</span><span class="chip wait"><svg><use href="#i-clock"/></svg>ממתינה לאישור</span></div>
+                  </div>
+                </div>
+                <div class="p-btn">בקשה להצטרף · הלוך + חזור</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="sheet">
+
+  <section id="problem" style="padding-top:24px">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">מהי הבעיה שלכם היום?</div>
+        <h2>כולם נוסעים לאותו חוג, ואף אחד לא רואה את התמונה המלאה</h2>
+        <p>הורים מאותו חוג ומאותו אזור נוסעים לא פעם באותן שעות. התיאום קורה בהודעות פרטיות, בקבוצות ובשיחות טלפון, והשאלות החוזרות נשארות בלי תשובה ברורה.</p>
+      </div>
+      <div class="pain-quote">
+        <svg aria-hidden="true"><use href="#i-warn"/></svg>
+        <p>כשהתיאום מבולגן, הפתרון הפשוט הוא להגיד: <b>"אני כבר אסיע אותו בעצמי"</b>. SafeRide נועדה להחליף את זה בהסעה משותפת ובטוחה.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="ridi-inline"><div class="ridi-wrap"><div class="ridi-say"><b>אני רידי,</b>סוכן ה-AI החכם שפותר כל בעיה!</div><div class="ridi-btn" aria-hidden="true"><svg><use href="#ridi"/></svg></div></div></div>
+      <div class="sec-head">
+        <div class="kicker">איך <span class="logo-chip" dir="ltr"><span class="s">Safe</span><span class="r">Ride</span></span> פותרת את זה?</div>
+        <h2>איך זה עובד</h2>
+        <p>שלושה שלבים, מהפתיחה של ההסעה ועד שהילד מסודר בשני הכיוונים.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><h3>הורה פותח הסעה</h3><p>כותבים במשפט חופשי, או ממלאים טופס: חוג, כיוון, יום ושעה, אזור וכמה מקומות. רידי מפענח את הטקסט, ואתם מאשרים לפני שנשמר.</p></div>
+        <div class="step"><div class="n">2</div><h3>הורי החוג רואים התאמה</h3><p>המערכת מציגה הסעות פתוחות באותו חוג, מועד ואזור, עם מקום פנוי. אפשר להבין למה כל הסעה מתאימה.</p></div>
+        <div class="step"><div class="n">3</div><h3>בקשה אחת, הלוך וחזור</h3><p>ההורה שולח בקשה זוגית לשני הכיוונים. המסיע מאשר או דוחה, והילד נחשב "מסודר" רק כששני הכיוונים אושרו.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>מה יש באפליקציה</h2>
+        <p>כל מה שמופיע כאן קיים בגרסת ההדגמה.</p>
+      </div>
+      <div class="feats">
+        <div class="feat"><div class="i sky"><svg aria-hidden="true"><use href="#i-roundtrip"/></svg></div><h3>הלוך וחזור יחד</h3><p>כל חוג מוצג בכרטיס אחד עם שני הכיוונים. אפשר שהורים שונים יסיעו בכל כיוון, והבקשה תמיד זוגית.</p></div>
+        <div class="feat"><div class="i ok"><svg aria-hidden="true"><use href="#i-shield"/></svg></div><h3>מעגל אמון של החוג</h3><p>רק הורה שמנהל החוג אישר יכול לפתוח הסעה. להורה המסיע מוצג סטטוס אימות שמנהל החוג מעדכן.</p></div>
+        <div class="feat"><div class="i blush"><svg aria-hidden="true"><use href="#i-spark"/></svg></div><h3>רידי, סוכן ה-AI</h3><p>רידי מפענח טקסט חופשי, מסביר למה הסעה מתאימה ומציע טיוטה. הוא לא שומר ולא מאשר שום דבר בלי הלחיצה שלכם.</p></div>
+        <div class="feat"><div class="i aqua"><svg aria-hidden="true"><use href="#i-eye"/></svg></div><h3>מסך לילד, לקריאה בלבד</h3><p>לילד יש כניסה משלו. הוא רואה לאיזה חוג הוא משובץ, מי מסיע אותו ובאיזו שעה, ולא יכול לשנות דבר.</p></div>
+        <div class="feat"><div class="i peach"><svg aria-hidden="true"><use href="#i-home-ok"/></svg></div><h3>הגענו בבטחה</h3><p>ביום ההסעה המסיע לוחץ לחיצה אחת, והורי הילדים בהסעה מקבלים עדכון. דיווח בלבד, בלי מעקב GPS.</p></div>
+        <div class="feat"><div class="i lilac"><svg aria-hidden="true"><use href="#i-chat"/></svg></div><h3>התראות ולוח הודעות</h3><p>התראה על הסעה רלוונטית, ולוח הודעות קצר בין הורי החוג. הורה רואה רק הודעות מהחוגים של ילדו.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="trust">
+    <div class="wrap">
+      <div class="trust">
+        <div>
+          <h2>הסעה בתוך קהילה מוכרת, לא עם זרים</h2>
+          <p>ההורה המסיע שייך לחוג וברשימה שמנהל החוג מנהל. לפני שמבקשים להצטרף רואים מי הוא ומה הסטטוס שלו: שיוך לחוג, רישיון וביטוח.</p>
+          <p class="fine">בגרסת ההדגמה האימות הוא סטטוס שמנהל החוג מעדכן ידנית. אין חיבור אוטומטי למאגרי רישוי, ביטוח או בדיקות רקע.</p>
+        </div>
+        <div class="vcard" role="img" aria-label="דוגמה לכרטיס אימות של מסיע, בנתוני דמה">
+          <div class="who"><div class="av">שב</div><div><b>שרון ברק</b><span>הורה מסיע · חוג כדורגל</span></div></div>
+          <ul class="vlist" aria-hidden="true">
+            <li>שיוך לחוג <span class="chip ok"><svg><use href="#i-check"/></svg>מאושר</span></li>
+            <li>רישיון נהיגה <span class="chip ok"><svg><use href="#i-check"/></svg>אומת</span></li>
+            <li>ביטוח <span class="chip wait"><svg><use href="#i-clock"/></svg>ממתין</span></li>
+          </ul>
+          <p class="demo">דוגמה בנתוני דמה</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="roles">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>לכל אחד מסך שמתאים לו</h2>
+        <p>אותה אפליקציה, ארבעה סוגי משתמשים.</p>
+      </div>
+      <div class="roles">
+        <div class="role"><div class="av" style="background:var(--tint-sky)"><svg width="26" height="26" aria-hidden="true"><use href="#i-car"/></svg></div><h3>הורה מסיע</h3><p>פותח הסעה, מקבל בקשות, מאשר או דוחה ומנהל את ההסעה עד הסוף.</p></div>
+        <div class="role"><div class="av" style="background:var(--tint-aqua)"><svg width="26" height="26" aria-hidden="true"><use href="#i-roundtrip"/></svg></div><h3>הורה מבקש</h3><p>מקבל התראה על הסעה מתאימה ושולח בקשה זוגית, הלוך וחזור.</p></div>
+        <div class="role"><div class="av" style="background:var(--tint-lilac)"><svg width="26" height="26" aria-hidden="true"><use href="#i-shield"/></svg></div><h3>מנהל החוג</h3><p>משייך הורים וילדים לחוג, ומעדכן מי מורשה להסיע ומה סטטוס האימות שלו.</p></div>
+        <div class="role"><div class="av" style="background:var(--tint-blush)"><svg width="26" height="26" aria-hidden="true"><use href="#i-eye"/></svg></div><h3>ילד</h3><p>רואה את השיבוץ של עצמו ואת פרטי המסיע. מסך לקריאה בלבד.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ridi">
+    <div class="wrap ridi-sec">
+      <div>
+        <div class="sec-head" style="margin-bottom:0">
+          <h2>רידי מציע, אתם מחליטים</h2>
+          <p>כותבים בעברית רגילה, ורידי מסדר את הפרטים להסעה. כמו בכל האפליקציה, שום דבר לא נשמר בלי אישור של ההורה.</p>
+        </div>
+        <ul class="checks">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>מפענח חוג, כיוון, יום, שעה, אזור ומספר מקומות</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>מבקש להשלים פרט שחסר, ולא ממציא אותו</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>לא מאשר בקשות הצטרפות ולא משנה סטטוס של הסעה</li>
+        </ul>
+      </div>
+      <div class="chat" role="img" aria-label="דוגמה לשיחה עם רידי: הורה כותב משפט חופשי ורידי מציע טיוטת הסעה לאישור">
+        <div class="chat-h"><div class="ridi-mini"><svg><use href="#ridi"/></svg></div><div><b>רידי</b><span>מציע ומסביר. לא שומר בלי אישור שלך.</span></div></div>
+        <div class="chat-b" aria-hidden="true">
+          <div class="msg me">אני נוסעת ביום שני ב-16:30 מרמת אביב לכדורגל, יש לי 4 מקומות</div>
+          <div class="msg bot">
+            <div class="spark"><svg><use href="#i-spark"/></svg>הבנתי כך</div>
+            <ul>
+              <li><b>חוג:</b> כדורגל</li>
+              <li><b>כיוון:</b> הלוך, אל החוג</li>
+              <li><b>מועד:</b> יום שני, 16:30</li>
+              <li><b>אזור:</b> רמת אביב</li>
+              <li><b>מקומות:</b> 4 (כולל הילד שלך)</li>
+            </ul>
+            <div class="acts"><span class="a1">אישור ופתיחה</span><span class="a2">עריכה</span></div>
+          </div>
+        </div>
+        <div class="chat-f">שיחה לדוגמה</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cta" style="padding-bottom:24px">
+    <div class="wrap">
+      <div class="final">
+        <div class="ridi-big" aria-hidden="true"><svg><use href="#ridi"/></svg></div>
+        <h2>רוצים לראות איך זה עובד?</h2>
+        <p>הדמו פתוח לניסוי. בוחרים משתמש דמה, הורה, מנהל חוג או ילד, ועוברים על התהליך.</p>
+        <a class="btn btn-primary" href="https://odedbenhefer.github.io/saferide-app/" target="_blank" rel="noopener">כניסה לדמו של SafeRide<svg aria-hidden="true"><use href="#i-arrow-l"/></svg></a>
+        <p class="fine">נתוני דמה בלבד. כל השמות בדויים.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <div class="logo-wrap"><span class="logo" dir="ltr" aria-label="SafeRide"><span class="s">Safe</span><span class="r">Ride</span></span><span>הסעות שיתופיות לחוגים</span></div>
+      <span>גרסת הדגמה · נתוני דמה בלבד</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
